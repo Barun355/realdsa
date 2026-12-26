@@ -45,6 +45,27 @@ class DirectGraph {
         }
     }
 
+    addOptimise(vertices, edges) {
+        // Check if the edges are valid and contains only vertices in the graph
+        for (const [src, dest] of edges) {
+            if (!vertices.includes(src) || !vertices.includes(dest)) {
+                throw new Error('Invalid edge: Edge contains a vertex that is not in the graph')
+            }
+        }
+
+        // Add the edges to the graph
+        for (const [src, dest, weight] of edges) {
+            if (!this.adj[src]) {
+                this.adj[src] = []
+            }
+            if (!this.adj[dest]) {
+                this.adj[dest] = []
+            }
+            
+            this.adj[src].push([dest, weight])
+        }
+    }
+
     /**
      * Print the adjacency list of the graph.
      * @returns {void}

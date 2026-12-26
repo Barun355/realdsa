@@ -45,6 +45,26 @@ class DirectedGraph {
         }
     }
 
+    addOptimise(vertices, edges) {
+
+        for (const [src, dest] of edges) {
+            if (!vertices.includes(src) || !vertices.includes(dest)) {
+                throw new Error('Invalid edge: Edge contains a vertex that is not in the graph')
+            }
+        }
+
+        for (const [src, dest] of edges) {
+            if (!this.adj[src]) {
+                this.adj[src] = []
+            }
+            if (!this.adj[dest]) {
+                this.adj[dest] = []
+            }
+
+            this.adj[src] = dest
+        }
+    }
+
     /**
      * Print the adjacency list of the graph.
      * @returns {void}
